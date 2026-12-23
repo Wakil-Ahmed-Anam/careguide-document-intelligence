@@ -1,0 +1,10 @@
+Invoice Number,INV-2026-110
+Invoice Date,2026-11-22
+Supplier,QuickMed Logistics
+Customer,Care Guide
+Description,Quantity,Unit Price,Amount
+IV Stand,2,1000.00,2500.00
+Subtotal,2000.00
+Tax,200.00
+Total,2200.00
+Currency,BDT

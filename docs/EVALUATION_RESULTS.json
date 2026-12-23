@@ -1,0 +1,263 @@
+{
+  "dataset": "12 synthetic multi-format benchmark files (PDF digital, PDF scanned OCR, PNG, degraded JPG, multi-frame TIFF, multi-sheet XLSX, CSV, corrupted PDF)",
+  "note": "Synthetic benchmark for functional verification; NOT a substitute for evaluating on real-world production invoices.",
+  "total_documents": 12,
+  "valid_documents_expected": 11,
+  "succeeded_documents": 11,
+  "failed_documents": 1,
+  "document_success_rate": 0.9167,
+  "document_failure_rate": 0.0833,
+  "field_exact_match_accuracy": 1.0,
+  "correct_fields": 88,
+  "total_fields": 88,
+  "validation_rule_accuracy": 1.0,
+  "total_processing_ms": 1876.49,
+  "avg_processing_ms_per_doc": 156.37,
+  "by_category": {
+    "pdf_digital": {
+      "documents": 2,
+      "succeeded": 2,
+      "failed": 0,
+      "field_exact_match_accuracy": 1.0,
+      "avg_duration_ms": 44.36
+    },
+    "pdf_scanned_ocr": {
+      "documents": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "field_exact_match_accuracy": 1.0,
+      "avg_duration_ms": 648.91
+    },
+    "image_ocr": {
+      "documents": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "field_exact_match_accuracy": 1.0,
+      "avg_duration_ms": 267.65
+    },
+    "image_ocr_degraded": {
+      "documents": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "field_exact_match_accuracy": 1.0,
+      "avg_duration_ms": 265.59
+    },
+    "image_ocr_tiff": {
+      "documents": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "field_exact_match_accuracy": 1.0,
+      "avg_duration_ms": 462.77
+    },
+    "excel": {
+      "documents": 2,
+      "succeeded": 2,
+      "failed": 0,
+      "field_exact_match_accuracy": 1.0,
+      "avg_duration_ms": 70.3
+    },
+    "csv": {
+      "documents": 3,
+      "succeeded": 3,
+      "failed": 0,
+      "field_exact_match_accuracy": 1.0,
+      "avg_duration_ms": 0.45
+    },
+    "corrupted": {
+      "documents": 1,
+      "succeeded": 0,
+      "failed": 1,
+      "field_exact_match_accuracy": null,
+      "avg_duration_ms": 0.46
+    }
+  },
+  "details": [
+    {
+      "file": "inv_101_digital.pdf",
+      "category": "pdf_digital",
+      "status": "parsed",
+      "method": "heuristic",
+      "ocr_pages": 0,
+      "correct_fields": 8,
+      "total_fields": 8,
+      "mismatches": {},
+      "detected_issues": [],
+      "expected_issues": [],
+      "validation_check_passed": true,
+      "line_items_extracted": 2,
+      "duration_ms": 85.22
+    },
+    {
+      "file": "inv_102_multipage.pdf",
+      "category": "pdf_digital",
+      "status": "parsed",
+      "method": "heuristic",
+      "ocr_pages": 0,
+      "correct_fields": 8,
+      "total_fields": 8,
+      "mismatches": {},
+      "detected_issues": [],
+      "expected_issues": [],
+      "validation_check_passed": true,
+      "line_items_extracted": 2,
+      "duration_ms": 3.5
+    },
+    {
+      "file": "inv_103_scanned.pdf",
+      "category": "pdf_scanned_ocr",
+      "status": "parsed",
+      "method": "heuristic",
+      "ocr_pages": 1,
+      "correct_fields": 8,
+      "total_fields": 8,
+      "mismatches": {},
+      "detected_issues": [],
+      "expected_issues": [],
+      "validation_check_passed": true,
+      "line_items_extracted": 0,
+      "duration_ms": 648.91
+    },
+    {
+      "file": "inv_104_clean.png",
+      "category": "image_ocr",
+      "status": "parsed",
+      "method": "heuristic",
+      "ocr_pages": 1,
+      "correct_fields": 8,
+      "total_fields": 8,
+      "mismatches": {},
+      "detected_issues": [],
+      "expected_issues": [],
+      "validation_check_passed": true,
+      "line_items_extracted": 0,
+      "duration_ms": 267.65
+    },
+    {
+      "file": "inv_105_low_quality.jpg",
+      "category": "image_ocr_degraded",
+      "status": "parsed",
+      "method": "heuristic",
+      "ocr_pages": 1,
+      "correct_fields": 8,
+      "total_fields": 8,
+      "mismatches": {},
+      "detected_issues": [],
+      "expected_issues": [],
+      "validation_check_passed": true,
+      "line_items_extracted": 0,
+      "duration_ms": 265.59
+    },
+    {
+      "file": "inv_106_multiframe.tiff",
+      "category": "image_ocr_tiff",
+      "status": "parsed",
+      "method": "heuristic",
+      "ocr_pages": 2,
+      "correct_fields": 8,
+      "total_fields": 8,
+      "mismatches": {},
+      "detected_issues": [],
+      "expected_issues": [],
+      "validation_check_passed": true,
+      "line_items_extracted": 0,
+      "duration_ms": 462.77
+    },
+    {
+      "file": "inv_107_multisheet.xlsx",
+      "category": "excel",
+      "status": "parsed",
+      "method": "tabular",
+      "ocr_pages": 0,
+      "correct_fields": 8,
+      "total_fields": 8,
+      "mismatches": {},
+      "detected_issues": [],
+      "expected_issues": [],
+      "validation_check_passed": true,
+      "line_items_extracted": 2,
+      "duration_ms": 136.79
+    },
+    {
+      "file": "inv_108_mismatch.xlsx",
+      "category": "excel",
+      "status": "parsed",
+      "method": "tabular",
+      "ocr_pages": 0,
+      "correct_fields": 8,
+      "total_fields": 8,
+      "mismatches": {},
+      "detected_issues": [
+        "TOTAL_MISMATCH"
+      ],
+      "expected_issues": [
+        "TOTAL_MISMATCH"
+      ],
+      "validation_check_passed": true,
+      "line_items_extracted": 0,
+      "duration_ms": 3.8
+    },
+    {
+      "file": "inv_109_matching.csv",
+      "category": "csv",
+      "status": "parsed",
+      "method": "tabular",
+      "ocr_pages": 0,
+      "correct_fields": 8,
+      "total_fields": 8,
+      "mismatches": {},
+      "detected_issues": [],
+      "expected_issues": [],
+      "validation_check_passed": true,
+      "line_items_extracted": 0,
+      "duration_ms": 0.75
+    },
+    {
+      "file": "inv_110_line_mismatch.csv",
+      "category": "csv",
+      "status": "parsed",
+      "method": "tabular",
+      "ocr_pages": 0,
+      "correct_fields": 8,
+      "total_fields": 8,
+      "mismatches": {},
+      "detected_issues": [
+        "LINE_MISMATCH",
+        "SUBTOTAL_MISMATCH"
+      ],
+      "expected_issues": [
+        "LINE_MISMATCH",
+        "SUBTOTAL_MISMATCH"
+      ],
+      "validation_check_passed": true,
+      "line_items_extracted": 1,
+      "duration_ms": 0.37
+    },
+    {
+      "file": "inv_111_missing_fields.csv",
+      "category": "csv",
+      "status": "parsed",
+      "method": "tabular",
+      "ocr_pages": 0,
+      "correct_fields": 8,
+      "total_fields": 8,
+      "mismatches": {},
+      "detected_issues": [
+        "MISSING_FIELD"
+      ],
+      "expected_issues": [
+        "MISSING_FIELD"
+      ],
+      "validation_check_passed": true,
+      "line_items_extracted": 0,
+      "duration_ms": 0.22
+    },
+    {
+      "file": "inv_112_corrupted.pdf",
+      "category": "corrupted",
+      "status": "failed",
+      "expected_failure": true,
+      "error": "Failed to open file 'C:\\\\Users\\\\Administrator\\\\.gemini\\\\antigravity\\\\scratch\\\\careguide-document-intelligence\\\\samples\\\\benchmark\\\\inv_112_corrupted.pdf' as type pdf.",
+      "duration_ms": 0.46
+    }
+  ]
+}

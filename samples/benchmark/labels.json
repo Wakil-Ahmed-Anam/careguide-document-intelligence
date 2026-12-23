@@ -1,0 +1,180 @@
+{
+  "inv_101_digital.pdf": {
+    "category": "pdf_digital",
+    "expect_success": true,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "INV-2026-101",
+      "invoice_date": "2026-11-10",
+      "supplier_name": "Dhaka MedSupply Ltd",
+      "customer_name": "Care Guide Bangladesh",
+      "subtotal": 3500.0,
+      "tax": 525.0,
+      "total": 4025.0,
+      "currency": "BDT"
+    }
+  },
+  "inv_102_multipage.pdf": {
+    "category": "pdf_digital",
+    "expect_success": true,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "INV-2026-102",
+      "invoice_date": "2026-11-12",
+      "supplier_name": "Cottage Medical Equipment",
+      "customer_name": "Cottage Home Care",
+      "subtotal": 5000.0,
+      "tax": 500.0,
+      "total": 5500.0,
+      "currency": "USD"
+    }
+  },
+  "inv_103_scanned.pdf": {
+    "category": "pdf_scanned_ocr",
+    "expect_success": true,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "INV-2026-103",
+      "invoice_date": "2026-11-14",
+      "supplier_name": "GreenCare Diagnostics",
+      "customer_name": "Care Guide Bangladesh",
+      "subtotal": 2000.0,
+      "tax": 300.0,
+      "total": 2300.0,
+      "currency": "BDT"
+    }
+  },
+  "inv_104_clean.png": {
+    "category": "image_ocr",
+    "expect_success": true,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "INV-2026-104",
+      "invoice_date": "2026-11-15",
+      "supplier_name": "Prime Healthcare Supplies",
+      "customer_name": "Cottage Home Care",
+      "subtotal": 8000.0,
+      "tax": 1200.0,
+      "total": 9200.0,
+      "currency": "BDT"
+    }
+  },
+  "inv_105_low_quality.jpg": {
+    "category": "image_ocr_degraded",
+    "expect_success": true,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "INV-2026-105",
+      "invoice_date": "2026-11-16",
+      "supplier_name": "City Pharmacy Mart",
+      "customer_name": "Care Guide",
+      "subtotal": 1500.0,
+      "tax": 150.0,
+      "total": 1650.0,
+      "currency": "BDT"
+    }
+  },
+  "inv_106_multiframe.tiff": {
+    "category": "image_ocr_tiff",
+    "expect_success": true,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "INV-2026-106",
+      "invoice_date": "2026-11-18",
+      "supplier_name": "Apex Lab Instruments",
+      "customer_name": "Care Guide",
+      "subtotal": 3000.0,
+      "tax": 450.0,
+      "total": 3450.0,
+      "currency": "USD"
+    }
+  },
+  "inv_107_multisheet.xlsx": {
+    "category": "excel",
+    "expect_success": true,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "INV-2026-107",
+      "invoice_date": "2026-11-20",
+      "supplier_name": "CareLogix Distributions",
+      "customer_name": "Care Guide Bangladesh",
+      "subtotal": 6000.0,
+      "tax": 900.0,
+      "total": 6900.0,
+      "currency": "BDT"
+    }
+  },
+  "inv_108_mismatch.xlsx": {
+    "category": "excel",
+    "expect_success": true,
+    "expected_issues": [
+      "TOTAL_MISMATCH"
+    ],
+    "fields": {
+      "invoice_number": "INV-2026-101",
+      "invoice_date": "2026-11-10",
+      "supplier_name": "Dhaka MedSupply Ltd",
+      "customer_name": "Care Guide Bangladesh",
+      "subtotal": 3500.0,
+      "tax": 525.0,
+      "total": 4200.0,
+      "currency": "BDT"
+    }
+  },
+  "inv_109_matching.csv": {
+    "category": "csv",
+    "expect_success": true,
+    "expected_issues": [],
+    "fields": {
+      "invoice_number": "INV-2026-102",
+      "invoice_date": "2026-11-12",
+      "supplier_name": "Cottage Medical Equipment",
+      "customer_name": "Cottage Home Care",
+      "subtotal": 5000.0,
+      "tax": 500.0,
+      "total": 5500.0,
+      "currency": "USD"
+    }
+  },
+  "inv_110_line_mismatch.csv": {
+    "category": "csv",
+    "expect_success": true,
+    "expected_issues": [
+      "LINE_MISMATCH",
+      "SUBTOTAL_MISMATCH"
+    ],
+    "fields": {
+      "invoice_number": "INV-2026-110",
+      "invoice_date": "2026-11-22",
+      "supplier_name": "QuickMed Logistics",
+      "customer_name": "Care Guide",
+      "subtotal": 2000.0,
+      "tax": 200.0,
+      "total": 2200.0,
+      "currency": "BDT"
+    }
+  },
+  "inv_111_missing_fields.csv": {
+    "category": "csv",
+    "expect_success": true,
+    "expected_issues": [
+      "MISSING_FIELD"
+    ],
+    "fields": {
+      "invoice_number": "INV-2026-111",
+      "invoice_date": null,
+      "supplier_name": null,
+      "customer_name": null,
+      "subtotal": 500.0,
+      "tax": 50.0,
+      "total": 550.0,
+      "currency": "USD"
+    }
+  },
+  "inv_112_corrupted.pdf": {
+    "category": "corrupted",
+    "expect_success": false,
+    "expected_issues": [],
+    "fields": {}
+  }
+}
