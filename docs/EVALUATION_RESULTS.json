@@ -11,64 +11,64 @@
   "correct_fields": 88,
   "total_fields": 88,
   "validation_rule_accuracy": 1.0,
-  "total_processing_ms": 1876.49,
-  "avg_processing_ms_per_doc": 156.37,
+  "total_processing_ms": 2095.07,
+  "avg_processing_ms_per_doc": 174.59,
   "by_category": {
     "pdf_digital": {
       "documents": 2,
       "succeeded": 2,
       "failed": 0,
       "field_exact_match_accuracy": 1.0,
-      "avg_duration_ms": 44.36
+      "avg_duration_ms": 60.48
     },
     "pdf_scanned_ocr": {
       "documents": 1,
       "succeeded": 1,
       "failed": 0,
       "field_exact_match_accuracy": 1.0,
-      "avg_duration_ms": 648.91
+      "avg_duration_ms": 759.45
     },
     "image_ocr": {
       "documents": 1,
       "succeeded": 1,
       "failed": 0,
       "field_exact_match_accuracy": 1.0,
-      "avg_duration_ms": 267.65
+      "avg_duration_ms": 265.27
     },
     "image_ocr_degraded": {
       "documents": 1,
       "succeeded": 1,
       "failed": 0,
       "field_exact_match_accuracy": 1.0,
-      "avg_duration_ms": 265.59
+      "avg_duration_ms": 290.13
     },
     "image_ocr_tiff": {
       "documents": 1,
       "succeeded": 1,
       "failed": 0,
       "field_exact_match_accuracy": 1.0,
-      "avg_duration_ms": 462.77
+      "avg_duration_ms": 503.27
     },
     "excel": {
       "documents": 2,
       "succeeded": 2,
       "failed": 0,
       "field_exact_match_accuracy": 1.0,
-      "avg_duration_ms": 70.3
+      "avg_duration_ms": 76.19
     },
     "csv": {
       "documents": 3,
       "succeeded": 3,
       "failed": 0,
       "field_exact_match_accuracy": 1.0,
-      "avg_duration_ms": 0.45
+      "avg_duration_ms": 0.86
     },
     "corrupted": {
       "documents": 1,
       "succeeded": 0,
       "failed": 1,
       "field_exact_match_accuracy": null,
-      "avg_duration_ms": 0.46
+      "avg_duration_ms": 0.52
     }
   },
   "details": [
@@ -85,7 +85,7 @@
       "expected_issues": [],
       "validation_check_passed": true,
       "line_items_extracted": 2,
-      "duration_ms": 85.22
+      "duration_ms": 116.76
     },
     {
       "file": "inv_102_multipage.pdf",
@@ -100,7 +100,7 @@
       "expected_issues": [],
       "validation_check_passed": true,
       "line_items_extracted": 2,
-      "duration_ms": 3.5
+      "duration_ms": 4.2
     },
     {
       "file": "inv_103_scanned.pdf",
@@ -115,7 +115,7 @@
       "expected_issues": [],
       "validation_check_passed": true,
       "line_items_extracted": 0,
-      "duration_ms": 648.91
+      "duration_ms": 759.45
     },
     {
       "file": "inv_104_clean.png",
@@ -130,7 +130,7 @@
       "expected_issues": [],
       "validation_check_passed": true,
       "line_items_extracted": 0,
-      "duration_ms": 267.65
+      "duration_ms": 265.27
     },
     {
       "file": "inv_105_low_quality.jpg",
@@ -145,7 +145,7 @@
       "expected_issues": [],
       "validation_check_passed": true,
       "line_items_extracted": 0,
-      "duration_ms": 265.59
+      "duration_ms": 290.13
     },
     {
       "file": "inv_106_multiframe.tiff",
@@ -160,7 +160,7 @@
       "expected_issues": [],
       "validation_check_passed": true,
       "line_items_extracted": 0,
-      "duration_ms": 462.77
+      "duration_ms": 503.27
     },
     {
       "file": "inv_107_multisheet.xlsx",
@@ -175,7 +175,7 @@
       "expected_issues": [],
       "validation_check_passed": true,
       "line_items_extracted": 2,
-      "duration_ms": 136.79
+      "duration_ms": 137.69
     },
     {
       "file": "inv_108_mismatch.xlsx",
@@ -194,7 +194,7 @@
       ],
       "validation_check_passed": true,
       "line_items_extracted": 0,
-      "duration_ms": 3.8
+      "duration_ms": 14.68
     },
     {
       "file": "inv_109_matching.csv",
@@ -209,7 +209,7 @@
       "expected_issues": [],
       "validation_check_passed": true,
       "line_items_extracted": 0,
-      "duration_ms": 0.75
+      "duration_ms": 1.47
     },
     {
       "file": "inv_110_line_mismatch.csv",
@@ -230,7 +230,7 @@
       ],
       "validation_check_passed": true,
       "line_items_extracted": 1,
-      "duration_ms": 0.37
+      "duration_ms": 0.46
     },
     {
       "file": "inv_111_missing_fields.csv",
@@ -249,7 +249,7 @@
       ],
       "validation_check_passed": true,
       "line_items_extracted": 0,
-      "duration_ms": 0.22
+      "duration_ms": 0.65
     },
     {
       "file": "inv_112_corrupted.pdf",
@@ -257,7 +257,7 @@
       "status": "failed",
       "expected_failure": true,
       "error": "Failed to open file 'C:\\\\Users\\\\Administrator\\\\.gemini\\\\antigravity\\\\scratch\\\\careguide-document-intelligence\\\\samples\\\\benchmark\\\\inv_112_corrupted.pdf' as type pdf.",
-      "duration_ms": 0.46
+      "duration_ms": 0.52
     }
   ]
 }

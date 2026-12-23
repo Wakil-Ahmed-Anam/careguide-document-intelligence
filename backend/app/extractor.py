@@ -35,13 +35,13 @@ Rules:
 Document:
 """
 
-CURRENCY_SYM = r"(?:BDT|USD|EUR|GBP|INR|Tk\.?|৳|\$|€|£)"
+CURRENCY_SYM = r"(?:BDT|USD|EUR|GBP|INR|Tk\.?|Rs\.?|৳|\$|€|£|₹)"
 AMOUNT_RE = r"([0-9][0-9,]*(?:\.[0-9]{1,2})?)"
 MONEY_PATTERN = (
     r"[ \t]*[:=-]?[ \t]*"
-    r"(?:" + CURRENCY_SYM + r"[ \t]*)?"
+    r"(?:" + CURRENCY_SYM + r"[ \t]*[:=-]?[ \t]*)?"
     + AMOUNT_RE
-    + r"(?:[ \t]*" + CURRENCY_SYM + r")?"
+    + r"(?:/-)?(?:[ \t]*" + CURRENCY_SYM + r")?"
 )
 
 
@@ -55,6 +55,8 @@ def normalize_date(raw: str | None) -> str | None:
         "%Y/%m/%d",
         "%d-%m-%Y",
         "%d/%m/%Y",
+        "%m/%d/%Y",
+        "%m-%d-%Y",
         "%d %b %Y",
         "%d %B %Y",
         "%b %d, %Y",
@@ -75,6 +77,8 @@ def _detect_currency(text: str) -> str | None:
         return m.group(1).upper()
     if "৳" in text or re.search(r"(?i)\bTk\.?\b", text):
         return "BDT"
+    if "₹" in text or re.search(r"(?i)\bRs\.?\b", text):
+        return "INR"
     if "€" in text:
         return "EUR"
     if "£" in text:
@@ -171,6 +175,7 @@ def heuristic_extract(text: str) -> dict:
         "invoice_number": (
             r"(?im)\b(?:invoice[ \t]*(?:number|no\.?|#)|inv[ \t]*(?:no\.?|#)|bill[ \t]*no\.?)"
             r"[ \t]*[:#-]?[ \t]*([A-Za-z0-9][A-Za-z0-9/_-]*)"
+            r"|\bINVOICE[ \t]*:[ \t]*([A-Za-z0-9][A-Za-z0-9/_-]*)"
         ),
         "invoice_date": (
             r"(?im)\b(?:invoice[ \t]*date|bill[ \t]*date|date)"
@@ -182,7 +187,7 @@ def heuristic_extract(text: str) -> dict:
         "supplier_name": r"(?im)^[ \t]*(?:supplier(?:[ \t]+name)?|vendor(?:[ \t]+name)?|from|seller)[ \t]*:[ \t]*(.+)$",
         "customer_name": r"(?im)^[ \t]*(?:customer(?:[ \t]+name)?|bill[ \t]*to|client|buyer)[ \t]*:[ \t]*(.+)$",
         "subtotal": r"(?im)^[ \t]*sub[ \t-]*total\b" + MONEY_PATTERN,
-        "tax": r"(?im)^[ \t]*(?:tax|vat|gst)(?:[ \t]*\([^)]*\))?(?:[ \t]*\d+%?)?\b" + MONEY_PATTERN,
+        "tax": r"(?im)^[ \t]*(?:sales[ \t]+tax|tax|vat|gst)(?:[ \t]*\([^)]*\))?(?:[ \t]*\d+%?)?\b" + MONEY_PATTERN,
         "total": r"(?im)^[ \t]*(?:grand[ \t]+total|total(?:[ \t]+(?:due|amount))?|amount[ \t]+due)\b" + MONEY_PATTERN,
     }
 
@@ -192,10 +197,25 @@ def heuristic_extract(text: str) -> dict:
     for key, pattern in patterns.items():
         match = re.search(pattern, text)
         if match:
-            val = match.group(1).strip()
+            val = next((g for g in match.groups() if g), "").strip()
             if key in {"supplier_name", "customer_name"}:
                 val = val.split("|")[0].strip()
-            result[key] = val
+            if val:
+                result[key] = val
+
+    # Fallback: top-of-invoice company name (e.g. "INVOICE\nCONTOSO LTD.")
+    if not result["supplier_name"]:
+        top_lines = [ln.strip() for ln in text.splitlines()[:8] if ln.strip()]
+        for i, ln in enumerate(top_lines):
+            if re.fullmatch(r"(?i)(?:tax\s+)?invoice", ln) and i + 1 < len(top_lines):
+                cand = re.split(r"\s{3,}", top_lines[i + 1])[0].strip()
+                if (
+                    cand
+                    and not re.match(r"(?i)^(?:from|bill\s*to|date|invoice|page)\b", cand)
+                    and len(cand) <= 60
+                ):
+                    result["supplier_name"] = cand
+                break
 
     if result["invoice_date"]:
         result["invoice_date"] = normalize_date(result["invoice_date"])

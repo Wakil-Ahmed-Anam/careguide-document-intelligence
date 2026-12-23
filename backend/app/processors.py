@@ -118,8 +118,17 @@ def money(x) -> Decimal | None:
         return None
     try:
         cleaned = str(x).strip()
-        cleaned = re.sub(r"(?i)\b(?:BDT|USD|EUR|GBP|INR|Tk\.?)\b", "", cleaned)
-        cleaned = cleaned.replace(",", "").replace("$", "").replace("€", "").replace("£", "").replace("৳", "").strip()
+        cleaned = re.sub(r"(?i)\b(?:BDT|USD|EUR|GBP|INR|Tk\.?|Rs\.?)\b", "", cleaned)
+        cleaned = (
+            cleaned.replace("/-", "")
+            .replace(",", "")
+            .replace("$", "")
+            .replace("€", "")
+            .replace("£", "")
+            .replace("৳", "")
+            .replace("₹", "")
+            .strip()
+        )
         if not cleaned or cleaned in {"-", ".", "N/A", "n/a", "null", "None"}:
             return None
         # Handle parentheses negative accounting notation e.g. (100.00)

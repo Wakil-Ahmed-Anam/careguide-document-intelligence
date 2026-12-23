@@ -21,6 +21,7 @@ def _is_valid_date(value: str | None) -> bool:
     s = str(value).strip()
     for fmt in (
         "%Y-%m-%d", "%Y/%m/%d", "%d-%m-%Y", "%d/%m/%Y",
+        "%m/%d/%Y", "%m-%d-%Y",
         "%d %b %Y", "%d %B %Y", "%b %d, %Y", "%B %d, %Y",
     ):
         try:
