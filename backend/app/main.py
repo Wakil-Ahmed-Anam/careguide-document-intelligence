@@ -92,7 +92,16 @@ def auth(x_api_key: str | None = Header(default=None)):
 async def add_security_headers(request, call_next):
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    if request.url.path.startswith("/documents/") and request.url.path.endswith("/file"):
+        # Allow inline PDF/image preview in the deployed frontend (Vercel / local dev)
+        default_ancestors = "'self' https://careguide-document-intelligence-kappa.vercel.app http://localhost:5173 http://127.0.0.1:5173"
+        if origins and "*" not in origins:
+            ancestors = "'self' " + " ".join(origins)
+        else:
+            ancestors = os.getenv("FRAME_ANCESTORS", default_ancestors)
+        response.headers["Content-Security-Policy"] = f"frame-ancestors {ancestors}"
+    else:
+        response.headers["X-Frame-Options"] = "SAMEORIGIN"
     response.headers["Referrer-Policy"] = "same-origin"
     return response
 
