@@ -14,7 +14,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { formatBytes, formatDateTime, formatMoney } from '../api';
+import { apiUrl, formatBytes, formatDateTime, formatMoney } from '../api';
 
 const EMPTY_DATA = {
   invoice_number: '',
@@ -165,7 +165,7 @@ export default function Inspector({ doc, loading, onSave, onRetry, onDelete, onC
   const issues = doc.issues || [];
   const errorCount = issues.filter((i) => (i.severity || 'error') === 'error').length;
   const warnCount = issues.length - errorCount;
-  const fileUrl = `/documents/${doc.id}/file`;
+  const fileUrl = apiUrl(`/documents/${doc.id}/file`);
   const isImage = ['png', 'jpg', 'jpeg'].includes((doc.filename.split('.').pop() || '').toLowerCase());
   const isPdf = doc.filename.toLowerCase().endsWith('.pdf');
 

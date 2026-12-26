@@ -19,7 +19,7 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
-import { apiFetch, downloadExport, formatBytes, formatMoney, getApiKey, setApiKey } from './api';
+import { apiFetch, apiUrl, downloadExport, formatBytes, formatMoney, getApiKey, setApiKey } from './api';
 import Inspector from './components/Inspector';
 import CrossVerify from './components/CrossVerify';
 import './style.css';
@@ -741,7 +741,7 @@ function App() {
                   <button className="btn-outline" onClick={() => handleExport('json')}>
                     <Download size={15} /> Export JSON
                   </button>
-                  <a className="btn-outline" href="/docs" target="_blank" rel="noreferrer">
+                  <a className="btn-outline" href={apiUrl('/docs')} target="_blank" rel="noreferrer">
                     Open Swagger API Docs
                   </a>
                 </div>

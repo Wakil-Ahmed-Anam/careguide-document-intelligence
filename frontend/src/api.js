@@ -1,3 +1,11 @@
+export const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+
+export function apiUrl(path) {
+  if (!path) return API_BASE;
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${API_BASE}${path.startsWith('/') ? '' : '/'}${path}`;
+}
+
 export function getApiKey() {
   return localStorage.getItem('cg_api_key') || '';
 }
@@ -8,7 +16,7 @@ export function setApiKey(val) {
 
 export async function apiFetch(path, opts = {}) {
   const key = getApiKey();
-  const res = await fetch(path, {
+  const res = await fetch(apiUrl(path), {
     ...opts,
     headers: {
       ...(key ? { 'x-api-key': key } : {}),
@@ -30,7 +38,7 @@ export async function apiFetch(path, opts = {}) {
 
 export async function downloadExport(endpoint, filename) {
   const key = getApiKey();
-  const res = await fetch(endpoint, {
+  const res = await fetch(apiUrl(endpoint), {
     headers: key ? { 'x-api-key': key } : {},
   });
   if (!res.ok) throw new Error(`Export failed (${res.status})`);
